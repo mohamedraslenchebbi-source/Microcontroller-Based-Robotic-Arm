@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "author": "CHEBBI MOHAMEDRASLEN",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": 534.6, "left": 79.6, "attrs": {} },
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": -124.94,
+      "left": 64.1,
+      "rotate": 270,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": -59.6,
+      "left": 355.2,
+      "attrs": { "hornColor": "green" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo2",
+      "top": 352.4,
+      "left": 367.6,
+      "attrs": { "hornColor": "blue" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo3",
+      "top": 238,
+      "left": 355.2,
+      "attrs": { "hornColor": "black" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo4",
+      "top": 74.8,
+      "left": 355.2,
+      "attrs": { "hornColor": "red" }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo5",
+      "top": -194,
+      "left": 355.2,
+      "attrs": { "hornColor": "purple" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "servo1:PWM", "esp:12", "green", [ "h0" ] ],
+    [ "servo5:PWM", "esp:13", "green", [ "h0" ] ],
+    [ "servo4:PWM", "esp:14", "green", [ "h0" ] ],
+    [ "servo3:PWM", "esp:27", "green", [ "h0" ] ],
+    [ "servo2:PWM", "esp:26", "green", [ "h0" ] ],
+    [ "bb1:24t.d", "servo3:GND", "green", [ "v0" ] ],
+    [ "bb1:24t.c", "servo4:GND", "green", [ "v0" ] ],
+    [ "bb1:24t.e", "servo1:GND", "green", [ "v0" ] ],
+    [ "bb1:24t.c", "servo5:GND", "green", [ "v0" ] ],
+    [ "esp:5V", "bb1:tp.25", "red", [ "v0" ] ],
+    [ "servo3:V+", "bb1:34t.b", "red", [ "h0" ] ],
+    [ "bb1:34t.c", "servo4:V+", "green", [ "v0" ] ],
+    [ "bb1:34t.d", "servo1:V+", "green", [ "v0" ] ],
+    [ "bb1:34t.e", "servo5:V+", "green", [ "v0" ] ],
+    [ "bb1:tp.25", "bb1:34t.a", "red", [ "v0" ] ],
+    [ "esp:GND.2", "bb1:tn.7", "black", [ "v0" ] ],
+    [ "bb1:10t.a", "bb1:tn.7", "green", [ "v0" ] ],
+    [ "bb1:10t.a", "bb1:24t.a", "green", [ "v0" ] ],
+    [ "servo2:GND", "bb1:10t.b", "black", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
